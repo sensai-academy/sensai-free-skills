@@ -1,6 +1,6 @@
 ---
 name: query-expansion
-description: Brainstorm hypothetical search phrases and questions from a supplied seed query. Use when a user asks to brainstorm, expand or list candidate searches, query variations or questions people might search for a topic, especially grouped by search intent such as comparison, learning, or troubleshooting.
+description: Use when someone asks to brainstorm search phrases, expand a seed query, or suggest questions people might search for. Return hypothetical queries grouped by search intent, not just related words or observed search volumes.
 ---
 
 # Query Expansion

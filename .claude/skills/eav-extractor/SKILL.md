@@ -1,6 +1,6 @@
 ---
 name: eav-extractor
-description: Extract explicitly stated entity, attribute, and value triples from supplied text, with evidence quotes. Use when a user wants structured facts from a product description, note, or passage.
+description: Use when someone wants to pull stated specs or structured facts out of a supplied passage. Return an entity, attribute, and value table with verbatim quotes and a separate list of unknowns, not an assessment of whether a separate claim is supported.
 ---
 
 # EAV Extractor

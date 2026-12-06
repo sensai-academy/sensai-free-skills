@@ -1,6 +1,6 @@
 ---
 name: lexical-expander
-description: Suggest words and concepts related to a term and label their relationship in context. Use for contextual synonyms, broader terms, subtypes, parts, or opposites, not for estimating search demand.
+description: Use when someone wants words related to a term in context, such as synonyms, parts, broader terms, subtypes or opposites. Return a list labeled by word relationship, not search queries or demand estimates.
 ---
 
 # Lexical Expander

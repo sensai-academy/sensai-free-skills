@@ -1,6 +1,6 @@
 ---
 name: chunk-optimizer
-description: Check whether supplied sections stand alone and rewrite unclear references or headings. Use when a user asks to make sections, paragraphs or passages understandable, standalone or self-contained when read separately or quoted, or to fix references such as this, it, or as noted above.
+description: Use when someone wants each section to make sense on its own or wants to fix references like this, it, or as noted above. Return self-contained sections and flag references the supplied text cannot resolve.
 ---
 
 # Chunk Optimizer

@@ -1,6 +1,6 @@
 ---
 name: bluf-generator
-description: Rewrite a supplied passage so its answer, recommendation, or decision comes first. Use when the user asks for an answer up front, a decision-first rewrite, or Bottom Line Up Front (BLUF).
+description: Use when someone wants the answer, decision, or recommendation up front in a supplied draft, such as put the decision in the first sentence. Return a decision-first rewrite preserving conditions and facts.
 ---
 
 # BLUF Generator

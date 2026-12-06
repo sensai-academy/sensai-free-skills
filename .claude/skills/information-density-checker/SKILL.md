@@ -1,6 +1,6 @@
 ---
 name: information-density-checker
-description: Flag filler and rewrite supplied prose while preserving facts and caveats. Use when a user asks what can be cut, which statements are concrete, or how to make a passage more informative without adding claims.
+description: Use when someone asks what can be cut from supplied prose, which lines are filler, or how to make it more concrete. Return marked filler and a tightened rewrite that retains facts and caveats.
 ---
 
 # Information Density Checker

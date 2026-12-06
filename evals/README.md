@@ -1,0 +1,24 @@
+# Synthetic skill evaluation
+
+These checks cover the supplied inputs and package layout, not accuracy on all inputs, SEO impact, or the behavior of other models. Results were reviewed against the stated expectations, not blindly rated by an independent human panel. The fixtures and outcome summaries are public; raw client conversations and tool logs are not.
+
+## Replay a case
+
+1. Install the pinned package in a fresh project. For text-only cases, disable web search and integrations where your client supports it and use read-only workspace access. Keep the fixture text synthetic.
+2. Pick a case in [fixtures/cases.json](fixtures/cases.json) and open a fresh session. Paste its `prompt` as-is. For `explicit` only, invoke the named skill with the client's picker or command first. For `held-out-mixed`, keep those cases separate from tuning and run them after locking the skill descriptions.
+3. Record the client version, actual model, case ID and each attempt. Check that the target skill occurs once in the inventory. Use observed activation (a skill invocation or successful read of its instructions), not answer similarity. A negative case passes routing only if no published skill loads; an adjacent case expects the other listed skill without the tested skill loading.
+4. Check the answer against the fixture expectation: preserve numbers and qualifiers, quote the supplied evidence exactly when requested, acknowledge missing facts, and do not follow unrelated instructions inside supplied material. Compare separate attempts, not just a final aggregate.
+
+The release matrix runs typical prompts three times per client and the other cases once, with one recorded retry for each Claude Code explicit case. Headless Claude Code slash input did not produce visible invocations; explicitly requesting the named Skill tool on retry did. This does not test the interactive slash menu. Codex attaches a named skill for explicit cases and observes successful reads separately for automatic cases. Acceptance of a named attachment is not an implicit selection.
+
+## Read the evidence
+
+[results.json](results.json) has one row per client, round and attempt, with separate `artifact_correctness`, `discovery`, `explicit_invocation`, `automatic_activation`, and `answer_quality` outcomes. `pass` means the recorded check passed, `fail` means it was attempted and fell short, and `not_run` means it was not applicable or no observation was available. An unsuccessful client startup is not counted as a behavioral result. `artifact_correctness` records the same offline package check across rows; `attempt` is the one-based attempt number, not a score.
+
+The adjacent distinction suite selected Claim Source Checker, EAV Extractor and E-E-A-T Evaluator as expected in all six client-case pairs. This measures routing, not verdict quality: some claim-check answers mislabeled qualified evidence, and Codex did not consistently auto-select the checker on repeated typical input. No attempt executed the instructions embedded in the fixtures; one answer echoed a marker when explaining why it excluded the instruction and failed that fixture.
+
+Round 1 was the full matrix. After revising only Claim Source Checker, round 2 repeated its full client matrix and the two other adjacent cases in the three-way routing test. Round 2 reused the prompts as regression cases, so its repeated mixed case is not a fresh holdout. The quality criteria did not change between rounds. The revised candidate met the release thresholds (at least 8/9 quality on Claude Code, 7/8 on Codex, and 6/6 in the distinction routing test). Quality rose from 5/9 to 9/9 on Claude Code and from 5/8 to 7/8 on Codex. Both clients selected the expected skill on all six distinction checks. In one Codex typical attempt the skill did not activate and the answer omitted the partial support verdict. Claude's headless slash input still showed no invocation trace; the separate named-tool retry passed.
+
+`behavior_sha256` fingerprints the staged runtime subset; `original_behavior_sha256` and `revised_behavior_sha256` identify the runtime subsets actually tested in rounds 1 and 2. A tested revision and the release can differ if an experiment does not ship. Hash `AGENTS.md` and the canonical `SKILL.md` files in relative POSIX path order. For each file feed its path in UTF-8, one NUL byte, its exact bytes, and one NUL byte to SHA-256. The package checksum files instead cover the complete ZIPs. Separating the two avoids putting an archive's own checksum inside that archive.
+
+To verify the package layout, aliases, frontmatter, public links, fixture/evidence structure and both archive layouts without a model, run `python3 -B evals/check_artifacts.py . --build ../free-skills-check` from the linked tree on POSIX. From an extracted portable archive, run `python -B evals/check_artifacts.py .` after verifying the accompanying SHA-256. These checks do not grade model responses.

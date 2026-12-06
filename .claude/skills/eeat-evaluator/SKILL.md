@@ -1,6 +1,6 @@
 ---
 name: eeat-evaluator
-description: Review observable evidence of experience, expertise, authoritativeness, and trustworthiness in a supplied passage. Use for an E-E-A-T or credibility review grounded in the material provided.
+description: Use when someone asks what credibility or E-E-A-T signals a supplied draft or bio shows about experience, expertise, authority or trust. Return observable signals, gaps and suggestions across those four dimensions, not identity verification or a claim-to-quote verdict.
 ---
 
 # E-E-A-T Evaluator
