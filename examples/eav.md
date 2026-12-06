@@ -1,14 +1,16 @@
-# EAV: keep missing data out of the facts table
+# EAV Extractor: capture only what the note says
 
 **Synthetic input:** Kite lamp weighs 315 g and runs for up to 7 hours. The note omits charge time.
 
-**Prompt:** Pull structured specs from this note and quote the words that support each one.
+**One prompt:** Pull the structured specs out of this note with exact quotes: Kite lamp weighs 315 g and runs for up to 7 hours. The note omits charge time.
 
-| Entity | Attribute | Value | Evidence |
+**Model result (Claude Code / Sonnet 5.5):**
+
+| Entity | Attribute | Value | Source quote |
 | --- | --- | --- | --- |
-| Kite lamp | Weight | 315 g | “weighs 315 g” |
-| Kite lamp | Runtime | Up to 7 hours | “runs for up to 7 hours” |
+| Kite lamp | Weight | 315 g | "Kite lamp weighs 315 g" |
+| Kite lamp | Runtime | Up to 7 hours | "runs for up to 7 hours" |
 
-**Missing data:** Charge time is not stated.
+**Gap:** The note omits charge time. It says, "The note omits charge time."
 
-**Limit:** This extracts claims from the supplied note; it does not check whether the lamp actually meets the specifications.
+**Limit:** The output records claims in the note, not measured performance. It cannot supply an unreported charge time.

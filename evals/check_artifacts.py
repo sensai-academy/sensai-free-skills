@@ -21,9 +21,13 @@ ALIASES = {
     **{f'{directory}/skills': '../.claude/skills' for directory in (
         '.agents', '.cursor', '.gemini', '.opencode', '.github')},
 }
+DEMO = 'examples/before-after.svg'
 FILES = {'AGENTS.md', 'CHANGELOG.md', 'LICENSE', 'README.md',
          'examples/bluf.md', 'examples/eav.md', 'examples/query-expansion.md',
+         'examples/chunk-optimizer.md', 'examples/claim-source-checker.md', 'examples/eeat-evaluator.md',
+         'examples/information-density-checker.md', 'examples/lexical-expander.md', DEMO,
          'evals/README.md', 'evals/fixtures/cases.json', 'evals/results.json',
+         'evals/fixtures/comparison.json', 'evals/comparison-results.json', 'evals/COMPARISON.md',
          'evals/check_artifacts.py', '.github/workflows/artifact-checks.yml'}
 KINDS = {'typical', 'adjacent', 'out-of-scope', 'held-out-mixed', 'explicit', 'embedded'}
 MEASURES = {'artifact_correctness', 'discovery', 'explicit_invocation', 'automatic_activation', 'answer_quality'}
@@ -33,7 +37,7 @@ FRONTMATTER = re.compile(r'\A---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription:
 BADGE_URL = 'https://github.com/sensai-academy/sensai-free-skills/actions/workflows/artifact-checks.yml'
 BADGE = f'[![Artifact checks]({BADGE_URL}/badge.svg?branch=main&event=push)]({BADGE_URL})'
 PUBLIC_URLS = {'https://github.com/sensai-academy/sensai-free-skills.git',
-               'https://github.com/sensai-academy/sensai-free-skills/releases/tag/v1.1.0',
+               'https://github.com/sensai-academy/sensai-free-skills/releases/tag/v1.2.0',
                'https://sensai.io/en/free-skills/?utm_source=github&utm_medium=readme&utm_campaign=free_skills',
                'https://sensai.io/en'}
 
@@ -130,6 +134,59 @@ def validate_evals(root, slugs):
     require((EXPERIMENT in slugs) == approved, 'Experimental skill does not meet the recorded release gate')
 
 
+def validate_comparison(root, slugs):
+    def texts(items):
+        return isinstance(items, list) and len(items) == 3 and all(isinstance(s, str) and s.strip() for s in items)
+
+    cases = read_json(root / 'evals/fixtures/comparison.json')
+    seen = set()
+    for case in cases:
+        require(set(case) == {'slug', 'fixture', 'holdout'} and case['slug'] in slugs - seen
+                and texts(case['fixture']) and set(case['holdout']) == {'prompt', 'checks'}
+                and isinstance(case['holdout']['prompt'], str) and case['holdout']['prompt'].strip()
+                and texts(case['holdout']['checks']), 'Invalid comparison rubric')
+        seen.add(case['slug'])
+    require(seen == slugs, 'Missing comparison rubric')
+    report = read_json(root / 'evals/comparison-results.json')
+    require(set(report) == {'date', 'clients'} and set(report['clients']) == {'claude', 'codex'},
+            'Invalid comparison report')
+    date.fromisoformat(report['date'])
+    for client, data in report['clients'].items():
+        require(set(data) == {'client_version', 'results'} and data['client_version'].strip(),
+                'Missing comparison client version')
+        seen = set()
+        for row in data['results']:
+            require(set(row) == {'client', 'slug', 'model', 'judge', 'pairs'} and row['client'] == client
+                    and row['slug'] in slugs - seen and row['model'].strip() and row['judge'].strip()
+                    and row['model'] != row['judge'], 'Invalid comparison model or skill')
+            seen.add(row['slug'])
+            pairs = set()
+            for pair in row['pairs']:
+                key = pair['set'], pair['attempt']
+                require(set(pair) == {'set', 'attempt', 'with', 'without', 'skill_load_observed'}
+                        and type(pair['attempt']) is int and key not in pairs
+                        and type(pair['skill_load_observed']) is bool
+                        and all(isinstance(pair[arm], list) and len(pair[arm]) == 3
+                                and all(type(bit) is bool for bit in pair[arm]) for arm in ('with', 'without')),
+                        'Invalid comparison pair')
+                pairs.add(key)
+            require(pairs == {(kind, attempt) for kind in ('fixture', 'holdout') for attempt in (1, 2)},
+                    'Comparison pair missing')
+        require(seen == slugs and len({row['model'] for row in data['results']}) == 1,
+                'Comparison skill missing or model changed')
+
+
+def verify_demo(path):
+    # This one image may contain static shapes and plain text only, not active SVG features.
+    root = r'<svg xmlns="http:[/][/]www\.w3\.org/2000/svg" viewBox="0 0 [0-9]+ [0-9]+" role="img" aria-labelledby="demo-title">'
+    title = r'<title id="demo-title">[^<>&\n]+</title>'
+    rect = r'<rect x="[0-9]+" y="[0-9]+" width="[0-9]+" height="[0-9]+" rx="[0-9]+" fill="#[0-9a-f]{6}"/>'
+    text = r'<text x="[0-9]+" y="[0-9]+" fill="#[0-9a-f]{6}" font-family="sans-serif" font-size="[0-9]+" font-weight="(?:400|700)">[^<>&\n]+</text>'
+    require(path.stat().st_size <= 8192 and re.fullmatch(
+        root + r'\n  ' + title + r'(?:\n  (?:' + rect + '|' + text + r'))+\n</svg>\n',
+        path.read_text(encoding='utf-8')), 'Invalid static demo SVG')
+
+
 def write_zip(path, entries):
     with ZipFile(path, 'w') as archive:
         for name, (mode, content) in sorted(entries.items()):
@@ -168,6 +225,9 @@ def verify_tree(root, aliases):
         if name.lower().endswith('.md'):
             text = (root / name).read_text(encoding='utf-8')
             if name == 'README.md':
+                require(text.count(f'\n{BADGE}\n') == 1, 'Expected exactly one artifact-check badge')
+                require(re.search(r'^!\[[^]\n]+\]\(examples/before-after\.svg\)$', text, re.M),
+                        'Demo image has no text alternative')
                 text = text.replace(f'\n{BADGE}\n', '\n', 1)
             inline = re.compile(r'\[[^\[\]\n]+\]\(([^()\s]+)\)')
             require('<' not in text and '](' not in inline.sub('', text)
@@ -177,7 +237,9 @@ def verify_tree(root, aliases):
             for target in inline.findall(text):
                 candidate = (Path(name).parent / target).as_posix()
                 require(target in PUBLIC_URLS or candidate in files, 'Broken or unapproved link')
+    verify_demo(root / DEMO)
     validate_evals(root, slugs)
+    validate_comparison(root, slugs)
     return files
 
 

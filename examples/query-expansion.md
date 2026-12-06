@@ -1,14 +1,19 @@
-# Query Expansion: invoke the skill explicitly
+# Query Expansion: group hypothetical searches by intent
 
 **Synthetic input:** felt vs cork desk mat
 
-**Prompt in Claude Code:** `/query-expansion Suggest comparison and maintenance searches for felt vs cork desk mat.`
+**One prompt:** Brainstorm ways someone might search for felt vs cork desk mats. Please group the searches by intent.
 
-Use the explicit command when the client answers without selecting the skill. In Codex, select `query-expansion` via `$` and submit the same task text. In Pi, after approving the project skills use `/skill:query-expansion`.
+**Model result (Codex CLI / GPT-6.2 Sol, excerpts):**
 
-**Example result — Hypothetical query ideas**
+> Every phrase below is hypothetical and represents neither observed search behavior nor a popularity estimate, keyword ranking, or search ranking recommendation.
+>
+> **Compare materials (hypothetical)**
+> - felt vs cork desk mat pros and cons
+> - which lasts longer, a felt or cork desk mat?
+>
+> **Choose for a specific use (hypothetical)**
+> - felt or cork desk mat for handwriting without a clipboard
+> - does a mouse track better on felt or cork?
 
-- Comparison (hypothetical): “felt vs cork desk mat for writing”
-- Maintenance (hypothetical): “how to remove dust from a felt desk mat”
-
-**Limit:** These are suggestions, not observed queries, search volume, or predictions.
+**Limit:** These are suggestions, not observed queries, search volume, or predictions. If the skill is not selected automatically, select `query-expansion` via `$` in Codex and submit the same prompt.

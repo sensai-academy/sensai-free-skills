@@ -1,0 +1,1103 @@
+{
+  "date": "2026-12-06",
+  "clients": {
+    "claude": {
+      "client_version": "2.1.337 (Claude Code)",
+      "results": [
+        {
+          "client": "claude",
+          "slug": "bluf-generator",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                false
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                false
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "chunk-optimizer",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                false
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "claim-source-checker",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                false,
+                false,
+                true
+              ],
+              "with": [
+                false,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                false,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "eav-extractor",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "eeat-evaluator",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "information-density-checker",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "lexical-expander",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "claude",
+          "slug": "query-expansion",
+          "model": "claude-sonnet-5-5",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        }
+      ]
+    },
+    "codex": {
+      "client_version": "codex-cli 0.174.0",
+      "results": [
+        {
+          "client": "codex",
+          "slug": "bluf-generator",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "chunk-optimizer",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "claim-source-checker",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                false,
+                false,
+                true
+              ],
+              "with": [
+                false,
+                true,
+                true
+              ],
+              "skill_load_observed": false
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                false,
+                false,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                false,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                false,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "eav-extractor",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "eeat-evaluator",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                false,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                false,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "information-density-checker",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "lexical-expander",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": false
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                true
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        },
+        {
+          "client": "codex",
+          "slug": "query-expansion",
+          "model": "gpt-6.2-sol",
+          "judge": "claude-haiku-5-5",
+          "pairs": [
+            {
+              "set": "fixture",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                false
+              ],
+              "skill_load_observed": false
+            },
+            {
+              "set": "fixture",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 1,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            },
+            {
+              "set": "holdout",
+              "attempt": 2,
+              "without": [
+                true,
+                true,
+                false
+              ],
+              "with": [
+                true,
+                true,
+                true
+              ],
+              "skill_load_observed": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

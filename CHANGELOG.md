@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0
+
+- Add a before-and-after image with a text alternative, model-output examples for all eight skills, and the artifact badge in the export source.
+- Publish paired synthetic comparisons with and without each skill for Claude Code and Codex, with blinded model grading and per-pair results.
+- Keep Cursor discovery and behavior marked as not verified. No skill instructions changed.
+
 ## v1.1.0
 
 - Add Claim Source Checker for comparing pasted claims with labeled excerpts, without authenticating the sources.

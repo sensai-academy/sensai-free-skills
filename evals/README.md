@@ -1,6 +1,6 @@
 # Synthetic skill evaluation
 
-These checks cover the supplied inputs and package layout, not accuracy on all inputs, SEO impact, or the behavior of other models. Results were reviewed against the stated expectations, not blindly rated by an independent human panel. The fixtures and outcome summaries are public; raw client conversations and tool logs are not.
+These checks cover the supplied inputs and package layout, not accuracy on all inputs, SEO impact, or the behavior of other models. Results were reviewed against the stated expectations, not blindly rated by an independent human panel. The fixtures and outcome summaries are public; raw client conversations and tool logs are not. This page describes the v1.1.0 routing and behavior matrix. For the v1.2.0 study, see the [blinded comparison with and without a skill](COMPARISON.md).
 
 ## Replay a case
 
