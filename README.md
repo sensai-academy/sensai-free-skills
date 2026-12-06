@@ -1,5 +1,7 @@
 # SensAI Free Skills
 
+[![Artifact checks](https://github.com/sensai-academy/sensai-free-skills/actions/workflows/artifact-checks.yml/badge.svg?branch=main&event=push)](https://github.com/sensai-academy/sensai-free-skills/actions/workflows/artifact-checks.yml)
+
 Eight free Agent Skills for editing content, organizing evidence, and brainstorming search phrases. Each handles one task using the text you give your agent. The skills make no external requests and don't require a SensAI account or API key. Your agent may still need a model account, and may send your input to its model provider. Review the output before you use it; these skills don't predict rankings or citations.
 
 ## Before → after

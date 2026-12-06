@@ -30,6 +30,8 @@ MEASURES = {'artifact_correctness', 'discovery', 'explicit_invocation', 'automat
 EXPERIMENT = 'claim-source-checker'
 REVISION_CASES = {'eav-extractor-adjacent', 'eeat-evaluator-adjacent'}
 FRONTMATTER = re.compile(r'\A---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ([A-Za-z][^:#\n]* [^:#\n]+)\n---\n\n\S')
+BADGE_URL = 'https://github.com/sensai-academy/sensai-free-skills/actions/workflows/artifact-checks.yml'
+BADGE = f'[![Artifact checks]({BADGE_URL}/badge.svg?branch=main&event=push)]({BADGE_URL})'
 PUBLIC_URLS = {'https://github.com/sensai-academy/sensai-free-skills.git',
                'https://github.com/sensai-academy/sensai-free-skills/releases/tag/v1.1.0',
                'https://sensai.io/en/free-skills/?utm_source=github&utm_medium=readme&utm_campaign=free_skills',
@@ -165,6 +167,8 @@ def verify_tree(root, aliases):
                     and match[2] == match[2].strip(), 'Invalid skill frontmatter')
         if name.lower().endswith('.md'):
             text = (root / name).read_text(encoding='utf-8')
+            if name == 'README.md':
+                text = text.replace(f'\n{BADGE}\n', '\n', 1)
             inline = re.compile(r'\[[^\[\]\n]+\]\(([^()\s]+)\)')
             require('<' not in text and '](' not in inline.sub('', text)
                     and not re.search(r'(?m)^\s*\[[^\]\n]+\]:|\]\[|\\[\[\]()\n]', text), 'Unsupported link syntax')
