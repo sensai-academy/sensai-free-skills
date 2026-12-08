@@ -1,0 +1,6 @@
+{
+  "name": "sensai-seo-skills",
+  "version": "1.2.0",
+  "description": "Eight Agent Skills for editing content, organizing evidence, and brainstorming search phrases from text you supply.",
+  "contextFileName": "GEMINI.md"
+}

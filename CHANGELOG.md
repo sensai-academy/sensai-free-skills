@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a root `skills/` folder with copies of the eight skills, a Claude Code plugin and marketplace manifest, and a Gemini CLI extension manifest. Existing client folders are unchanged.
+- Document plugin marketplace and skills CLI installs. Artifact checks now require the `skills/` copies to match `.claude/skills/` and validate the manifests. No skill instructions changed.
+
 ## v1.2.0
 
 - Add a before-and-after image with a text alternative, model-output examples for all eight skills, and the artifact badge in the export source.

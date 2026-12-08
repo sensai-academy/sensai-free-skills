@@ -1,0 +1,16 @@
+{
+  "name": "sensai-academy",
+  "description": "SensAI Academy Agent Skills for editing content, organizing evidence, and brainstorming search phrases.",
+  "owner": {
+    "name": "SensAI Academy",
+    "url": "https://sensai.io"
+  },
+  "plugins": [
+    {
+      "name": "sensai-seo-skills",
+      "source": "./",
+      "description": "Eight Agent Skills for editing content, organizing evidence, and brainstorming search phrases from text you supply.",
+      "version": "1.2.0"
+    }
+  ]
+}
