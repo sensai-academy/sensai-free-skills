@@ -1,0 +1,20 @@
+{
+  "name": "sensai-seo-skills",
+  "description": "Eight Agent Skills for editing content, organizing evidence, and brainstorming search phrases from text you supply.",
+  "version": "1.2.0",
+  "author": {
+    "name": "SensAI Academy",
+    "url": "https://sensai.io"
+  },
+  "homepage": "https://sensai.io/en/free-skills/",
+  "repository": "https://github.com/sensai-academy/sensai-free-skills",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "content-editing",
+    "seo",
+    "evidence",
+    "query-expansion",
+    "e-e-a-t"
+  ]
+}

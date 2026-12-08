@@ -1,5 +1,7 @@
 # SensAI Free Skills
 
+by [SensAI Academy](https://sensai.io/en/free-skills/?utm_source=github&utm_medium=readme&utm_campaign=free_skills)
+
 [![Artifact checks](https://github.com/sensai-academy/sensai-free-skills/actions/workflows/artifact-checks.yml/badge.svg?branch=main&event=push)](https://github.com/sensai-academy/sensai-free-skills/actions/workflows/artifact-checks.yml)
 
 Eight free Agent Skills for editing content, organizing evidence, and brainstorming search phrases. Each handles one task using the text you give your agent. The skills make no external requests and don't require a SensAI account or API key. Your agent may still need a model account, and may send your input to its model provider. Review the output before you use it; these skills don't predict rankings or citations.
@@ -9,6 +11,25 @@ Eight free Agent Skills for editing content, organizing evidence, and brainstorm
 ![Before: trial background first. After: the new Saturday pickup time and the side-entrance condition come first.](examples/before-after.svg)
 
 [Read the original and the model's rewrite as text](examples/bluf.md).
+
+## Install as a plugin or with the skills CLI
+
+In Claude Code, add this repository as a plugin marketplace and install the plugin:
+
+```text
+/plugin marketplace add sensai-academy/sensai-free-skills
+/plugin install sensai-seo-skills@sensai-academy
+```
+
+On Claude Code 2.1.275 or later, one step also works: `/plugin install sensai-seo-skills --marketplace sensai-academy/sensai-free-skills`.
+
+With the skills CLI:
+
+```sh
+npx skills add sensai-academy/sensai-free-skills
+```
+
+Both read the skills from the root `skills/` folder, which matches `.claude/skills/`.
 
 ## Install and try one skill
 

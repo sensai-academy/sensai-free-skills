@@ -22,13 +22,19 @@ ALIASES = {
         '.agents', '.cursor', '.gemini', '.opencode', '.github')},
 }
 DEMO = 'examples/before-after.svg'
+PLUGIN = '.claude-plugin/plugin.json'
+MARKETPLACE = '.claude-plugin/marketplace.json'
+GEMINI_EXTENSION = 'gemini-extension.json'
+PLUGIN_NAME = 'sensai-seo-skills'
+MAX_FILE_BYTES = 256 * 1024
 FILES = {'AGENTS.md', 'CHANGELOG.md', 'LICENSE', 'README.md',
          'examples/bluf.md', 'examples/eav.md', 'examples/query-expansion.md',
          'examples/chunk-optimizer.md', 'examples/claim-source-checker.md', 'examples/eeat-evaluator.md',
          'examples/information-density-checker.md', 'examples/lexical-expander.md', DEMO,
          'evals/README.md', 'evals/fixtures/cases.json', 'evals/results.json',
          'evals/fixtures/comparison.json', 'evals/comparison-results.json', 'evals/COMPARISON.md',
-         'evals/check_artifacts.py', '.github/workflows/artifact-checks.yml'}
+         'evals/check_artifacts.py', '.github/workflows/artifact-checks.yml',
+         PLUGIN, MARKETPLACE, GEMINI_EXTENSION}
 KINDS = {'typical', 'adjacent', 'out-of-scope', 'held-out-mixed', 'explicit', 'embedded'}
 MEASURES = {'artifact_correctness', 'discovery', 'explicit_invocation', 'automatic_activation', 'answer_quality'}
 EXPERIMENT = 'claim-source-checker'
@@ -176,6 +182,34 @@ def validate_comparison(root, slugs):
                 'Comparison skill missing or model changed')
 
 
+def validate_manifests(root):
+    versions = re.findall(r'(?m)^## v([0-9]+\.[0-9]+\.[0-9]+)$', (root / 'CHANGELOG.md').read_text(encoding='utf-8'))
+    require(versions, 'No released version in changelog')
+    version = versions[0]
+    plugin = read_json(root / PLUGIN)
+    require(set(plugin) == {'name', 'description', 'version', 'author', 'homepage', 'repository', 'license', 'keywords'}
+            and plugin['name'] == PLUGIN_NAME
+            and not re.search(r'claude|official|plugin', plugin['name'], re.I)
+            and plugin['version'] == version and plugin['license'] == 'MIT'
+            and plugin['author'] == {'name': 'SensAI Academy', 'url': 'https://sensai.io'}
+            and plugin['homepage'] == 'https://sensai.io/en/free-skills/'
+            and plugin['repository'] == 'https://github.com/sensai-academy/sensai-free-skills'
+            and isinstance(plugin['description'], str) and plugin['description'].strip()
+            and isinstance(plugin['keywords'], list) and plugin['keywords']
+            and all(isinstance(k, str) and k.strip() for k in plugin['keywords']), 'Invalid plugin manifest')
+    market = read_json(root / MARKETPLACE)
+    entries = market.get('plugins')
+    require(isinstance(market.get('name'), str) and isinstance(market.get('owner'), dict)
+            and isinstance(entries, list) and len(entries) == 1 and entries[0].get('name') == PLUGIN_NAME
+            and entries[0].get('source') == './' and entries[0].get('version', version) == version,
+            'Invalid marketplace manifest')
+    gemini = read_json(root / GEMINI_EXTENSION)
+    require(set(gemini) == {'name', 'version', 'description', 'contextFileName'}
+            and gemini['name'] == PLUGIN_NAME and gemini['version'] == version
+            and gemini['contextFileName'] == 'GEMINI.md' and gemini['description'].strip(),
+            'Invalid Gemini extension manifest')
+
+
 def verify_demo(path):
     # This one image may contain static shapes and plain text only, not active SVG features.
     root = r'<svg xmlns="http:[/][/]www\.w3\.org/2000/svg" viewBox="0 0 [0-9]+ [0-9]+" role="img" aria-labelledby="demo-title">'
@@ -199,7 +233,9 @@ def write_zip(path, entries):
 def verify_tree(root, aliases):
     slugs = {path.parent.name for path in root.glob('.claude/skills/*/SKILL.md')}
     require(slugs, 'No skills found')
-    files = FILES | {f'.claude/skills/{slug}/SKILL.md' for slug in slugs}
+    # skills/ holds real copies of the canonical .claude/skills/ for plugin and directory installs.
+    require({path.parent.name for path in root.glob('skills/*/SKILL.md')} == slugs, 'Root skills/ copy mismatch')
+    files = FILES | {f'{folder}/{slug}/SKILL.md' for slug in slugs for folder in ('.claude/skills', 'skills')}
     relative = lambda path: path.relative_to(root).as_posix()
     actual = set()
     paths = (path for child in root.iterdir() if child.name != '.git'
@@ -213,10 +249,14 @@ def verify_tree(root, aliases):
             require(any(p.startswith(name + '/') for p in files | aliases.keys()), 'Unexpected directory')
             continue
         else:
-            require(name in files and path.is_file() and not path.stat().st_mode & 0o111,
-                    'Unexpected file or file mode')
+            require(name in files and path.is_file() and not path.stat().st_mode & 0o111
+                    and path.stat().st_size <= MAX_FILE_BYTES, 'Unexpected file, file mode or file size')
         actual.add(name)
     require(actual == files | aliases.keys(), 'Unexpected file set')
+    for slug in slugs:
+        require((root / 'skills' / slug / 'SKILL.md').read_bytes()
+                == (root / '.claude/skills' / slug / 'SKILL.md').read_bytes(), 'Root skills/ copy mismatch')
+    validate_manifests(root)
     for name in files:
         if name.endswith('/SKILL.md'):
             match = FRONTMATTER.match((root / name).read_text(encoding='utf-8'))
